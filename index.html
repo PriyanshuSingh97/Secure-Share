@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare - Peer-to-Peer File Sharing</title>
+    <meta name="description" content="Secure, private file sharing directly between browsers. No server storage, unlimited file sizes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="header__brand">
+                    <h1 class="brand-title">
+                        <span class="brand-icon">🔁</span>
+                        SecureShare
+                    </h1>
+                    <p class="brand-subtitle">Private P2P File Sharing</p>
+                </div>
+
+                <div class="header__controls">
+                    <div class="connection-status" id="connection-status">
+                        <span class="status-indicator offline" id="status-indicator"></span>
+                        <span class="status-text" id="status-text">Offline</span>
+                    </div>
+
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">☀️</span>
+                    </button>
+                    <button class="settings-btn" id="settings-btn" aria-label="Settings">
+                        ⚙️
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="welcome-section" id="welcome-section">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Share Files Securely</h2>
+                    <p class="welcome-description">
+                        Send files directly between browsers with end-to-end encryption.
+                        No server storage, no file size limits, complete privacy.
+                    </p>
+
+                    <div class="welcome-actions">
+                        <button class="btn btn--primary btn--lg action-btn" id="send-files-btn">
+                            <span class="btn-icon">📤</span>
+                            Send Files
+                        </button>
+                        <button class="btn btn--secondary btn--lg action-btn" id="receive-files-btn">
+                            <span class="btn-icon">📥</span>
+                            Receive Files
+                        </button>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔒</div>
+                            <h3>Secure Transfer</h3>
+                            <p>End-to-end encrypted connections</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>No Size Limits</h3>
+                            <p>Transfer files of any size</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌐</div>
+                            <h3>No Server Storage</h3>
+                            <p>Direct browser-to-browser transfer</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⏸️</div>
+                            <h3>Pause & Resume</h3>
+                            <p>Control your transfers</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="transfer-section hidden" id="send-section">
+                <div class="transfer-header">
+                    <button class="back-btn" id="back-from-send">
+                        <span class="back-icon">←</span> Back
+                    </button>
+                    <h2 class="section-title">Send Files</h2>
+                </div>
+
+                <div class="room-info" id="room-info">
+                    <div class="room-card">
+                        <div class="room-id-section">
+                            <label class="room-label">Room ID:</label>
+                            <div class="room-id-display">
+                                <code class="room-id" id="room-id">GENERATING...</code>
+                                <button class="copy-room-id-btn" id="copy-room-id" title="Copy Room ID">📋</button>
+                            </div>
+                        </div>
+                        <p class="room-hint">Share this ID with the recipient to connect.</p>
+                    </div>
+                    <div class="connection-state">
+                        <span class="connection-text" id="sender-connection-text">Waiting for recipient...</span>
+                    </div>
+                </div>
+
+                <div class="file-selection-area">
+                    <input type="file" id="file-input" multiple class="hidden" accept="*/*">
+                    <div class="drop-zone" id="drop-zone">
+                        <div class="drop-zone-content">
+                            <span class="drop-icon">📂</span>
+                            <p>Drag & Drop files here or</p>
+                            <button class="btn btn--primary" id="select-files-btn">Browse Files</button>
+                        </div>
+                    </div>
+                    <ul class="file-list" id="selected-files-list">
+                        </ul>
+                    <div class="transfer-actions hidden" id="sender-transfer-actions">
+                        <button class="btn btn--success" id="start-transfer-btn">Start Transfer</button>
+                        <button class="btn btn--danger" id="cancel-transfer-btn">Cancel All</button>
+                    </div>
+                </div>
+
+                <div class="transfer-progress-area hidden" id="sender-progress-area">
+                    <h3>Active Transfers:</h3>
+                    <ul class="transfer-list" id="sender-transfer-list">
+                        </ul>
+                </div>
+            </section>
+
+            <section class="transfer-section hidden" id="receive-section">
+                <div class="transfer-header">
+                    <button class="back-btn" id="back-from-receive">
+                        <span class="back-icon">←</span> Back
+                    </button>
+                    <h2 class="section-title">Receive Files</h2>
+                </div>
+
+                <div class="room-connection-area">
+                    <div class="input-group">
+                        <label for="room-id-input" class="input-label">Enter Room ID:</label>
+                        <input type="text" id="room-id-input" class="text-input" placeholder="e.g., ABCD1234">
+                    </div>
+                    <button class="btn btn--primary" id="connect-btn">Connect</button>
+                </div>
+
+                <div class="connection-state">
+                    <span class="connection-text" id="receiver-connection-text">Enter Room ID to connect.</span>
+                </div>
+
+                <div class="transfer-progress-area hidden" id="receiver-progress-area">
+                    <h3>Incoming Files:</h3>
+                    <ul class="transfer-list" id="receiver-transfer-list">
+                        </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="notification-container" id="notification-container">
+        </div>
+
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h3>Settings</h3>
+            <button class="settings-close" id="settings-close">✖</button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label for="max-file-size">Max File Size (MB):</label>
+                <input type="number" id="max-file-size" min="1" value="1000">
+            </div>
+            <div class="setting-item">
+                <label for="auto-download">Auto Download:</label>
+                <input type="checkbox" id="auto-download" checked>
+            </div>
+            <div class="setting-item">
+                <label for="show-warnings">Show Warnings:</label>
+                <input type="checkbox" id="show-warnings" checked>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
